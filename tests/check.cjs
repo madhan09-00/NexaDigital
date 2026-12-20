@@ -12,7 +12,7 @@ async function test(channel){
  p.setDefaultTimeout(4000)
  for(const name of ['index','about','services','portfolio','faq','contact','404']){
  await p.goto(pathToFileURL(name+'.html').href)
- for(const url of await p.$$eval('a,script,img,link',els=>els.map(el=>el.href||el.src)))assert(fs.existsSync(fileURLToPath(url)),url)
+ for(const url of await p.$$eval('a,script[src],img,link',els=>els.map(el=>el.href||el.src)))assert(fs.existsSync(fileURLToPath(url)),url)
  for(const width of [1920,1280,1024,821,768,390,320]){
  await p.setViewportSize({width,height:800})
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+width)
